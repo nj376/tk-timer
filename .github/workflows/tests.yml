@@ -1,0 +1,31 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cli-et-hooks:
+    # Sans PySide6, comme sur un Mac sans l'appli : moteur, CLI, export, hooks (tests de l'appli ignorés).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -e '.[dev]'
+      - run: pytest -q
+
+  macos-avec-appli:
+    # Plateforme réelle, avec l'appli (Qt hors écran).
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -e '.[gui,dev]'
+      - run: pytest -q
+        env:
+          QT_QPA_PLATFORM: offscreen

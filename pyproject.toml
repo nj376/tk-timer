@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "timekeeper"
+version = "0.3.5"
+description = "Suivi du temps par repo client (CLI tk, hooks Claude Code, appli)"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials"]
+dev = ["pytest"]
+
+[project.scripts]
+tk = "timekeeper.cli:main"
+
+[tool.setuptools]
+packages = ["timekeeper"]
+
+[tool.setuptools.package-data]
+timekeeper = ["AIDE.md", "HELP.md", "icon.icns", "icon.png"]
