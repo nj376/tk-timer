@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Keeper · Time tracking per client repo, made for Claude Code</title>
+<meta name="description" content="Time Keeper tracks the time you spend on each client, tied to the client's Git repo: macOS app, tk command and Claude Code hooks, monthly plan, Excel timesheet. Free and open source.">
+<link rel="alternate" hreflang="en" href="https://nj376.github.io/tk-timer/">
+<link rel="alternate" hreflang="fr" href="https://nj376.github.io/tk-timer/fr/">
+<link rel="icon" href="icon/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Time Keeper">
+<meta property="og:description" content="Time tracking per client repo, made for Claude Code.">
+<meta property="og:image" content="https://nj376.github.io/tk-timer/user-guide/en-cours.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon/icon.svg" alt="">Time Keeper</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#timesheet">Timesheet</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/nj376/tk-timer/blob/main/docs/USER-GUIDE.md">User guide</a>
+      <a href="https://github.com/nj376/tk-timer">GitHub</a>
+      <a class="lang" href="fr/" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">For macOS · Free and open source</div>
+      <h1>Know exactly where your client time goes.</h1>
+      <p class="lead">Time Keeper tracks the time you spend on each client, tied to that client's Git repo. Built for people who work through <strong>Claude Code</strong>: it starts, counts and stops on its own.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Install</a>
+        <a class="btn" href="https://github.com/nj376/tk-timer/blob/main/docs/USER-GUIDE.md">Read the user guide</a>
+      </div>
+      <p class="note">MIT license · No account, no cloud: your data stays in your repos.</p>
+    </div>
+    <img class="shot" src="user-guide/en-cours.png" width="400" alt="Time Keeper main window: timer running, today, this month and plan gauge">
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Three questions, for every client</h2>
+    <p class="intro">One GitHub repo per client. Once the repo is set up, Time Keeper knows which client you are working for: there is nothing else to specify.</p>
+    <div class="questions">
+      <div class="question"><span class="n">01</span><h3>How much time do I spend on it?</h3><p>Today, this month and since the start, at a glance.</p></div>
+      <div class="question"><span class="n">02</span><h3>On what, exactly?</h3><p>Time per job, written <code>Project : activity</code>, with your comments.</p></div>
+      <div class="question"><span class="n">03</span><h3>Where do I stand against my plan?</h3><p>A gauge for the month, the gap to the plan, alerts at 80% and 100%.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="feature">
+      <div>
+        <span class="tag">Claude Code</span>
+        <h2>It counts without you thinking about it</h2>
+        <p>The two classic slips are forgetting to start the timer and forgetting to stop it. Claude Code hooks take care of both:</p>
+        <ul>
+          <li>when a session opens, a notification reminds you the timer is stopped;</li>
+          <li>every message and every action by Claude counts as activity, even a long task Claude runs on its own;</li>
+          <li>after 30 minutes without activity, the timer stops <strong>at the time of the last activity</strong>: no ghost time;</li>
+          <li>the tokens Claude uses are recorded per day and per job.</li>
+        </ul>
+        <p>The hooks never write anything into the conversation: they cost <strong>zero tokens</strong>.</p>
+      </div>
+<pre><span class="c">$ tk status</span>
+Client        ACME
+Status        ● running since 10:48
+Job           Website : workflow design
+Segment       1h12
+Today         5h42
+This month    40h24 / 52h30 (76%)  alert at 42h00
+Since 01/09   121h22
+Hooks         active, last activity 11:56</pre>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <span class="tag">Jobs</span>
+        <h2>Time per job, not just per day</h2>
+        <p>A job is what you are working on, written <code>Project : activity</code>. Start, pause, switch job, come back to it later: the times add up.</p>
+        <ul>
+          <li>jobs you have already used are suggested as you type;</li>
+          <li>add a comment to the current job (“mockup approved by the client”): it lands in the timesheet;</li>
+          <li>forgot something? <code>tk edit</code> fixes or adds a segment after the fact.</li>
+        </ul>
+      </div>
+      <img class="shot" src="user-guide/nouveau-job.png" width="440" alt="Choosing a job among the jobs already used">
+    </div>
+
+    <div class="feature">
+      <div>
+        <span class="tag amber">Monthly plan</span>
+        <h2>Never overrun a plan by surprise</h2>
+        <p>If the client has a plan (for example 7.5 days of 7 hours, i.e. 52h30 a month), the gauge shows how much of it the month has used and the gap that remains.</p>
+        <ul>
+          <li>alert at 80%, then at 100%, once a month, even across several Macs;</li>
+          <li>the first month is counted pro rata of working days;</li>
+          <li>a new plan applies from the current month: past months never change.</li>
+        </ul>
+        <p>No plan? Everything else works the same.</p>
+      </div>
+      <img class="shot" src="user-guide/alerte-forfait.png" width="400" alt="Plan at 87%: alert banner with the time left">
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <span class="tag">Out of the way</span>
+        <h2>A thin bar in a corner of the screen</h2>
+        <p>The minimal mode keeps only the essentials: the state, the job, the stopwatch and a pause button. One click brings back the full window.</p>
+        <p>Prefer the terminal? Everything is also available with the <code>tk</code> command, or by asking Claude Code: <code>tk start</code>, <code>tk status</code>, <code>tk export</code>…</p>
+      </div>
+      <img class="shot" src="user-guide/mode-minimal.png" width="420" alt="Minimal mode: a thin bar with the job and the stopwatch">
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="timesheet">
+  <div class="wrap">
+    <h2>The month's timesheet, ready to send</h2>
+    <p class="intro">One click on EXPORT (or <code>tk export</code>) writes an Excel workbook to send to the client, print-ready in A4. Every total is a formula: fix a duration by hand and the totals follow.</p>
+    <div class="sheets">
+      <figure><img src="user-guide/excel-recapitulatif.png" alt="Summary sheet: month overview, plan usage, breakdown by project and job"><figcaption>Summary: month overview, plan, breakdown by project and job</figcaption></figure>
+      <figure><img src="user-guide/excel-detail.png" alt="Details sheet: one band per day, one line per job"><figcaption>Details: day by day, job by job, with your comments</figcaption></figure>
+    </div>
+    <p class="note">A Markdown work log comes with it, for you: the day's Git commits, your comments and a summary of each Claude Code session (never the text of the messages).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Simple by design</h2>
+    <p class="intro">No server, no account, no subscription. Just your repos.</p>
+    <div class="grid">
+      <div class="card"><h3>Data in the client repo</h3><p>An append-only event log in <code>.timekeeper/</code>. A fix is a new event: nothing is ever overwritten.</p></div>
+      <div class="card"><h3>Several Macs</h3><p>The data travels with the repo through Git. Time Keeper never commits or pushes for you.</p></div>
+      <div class="card"><h3>Several clients</h3><p>Each repo is independent, with its own window, its own timer and its own plan.</p></div>
+      <div class="card"><h3>Three ways in</h3><p>The macOS app, the <code>tk</code> command and the Claude Code hooks share the same data, updated within a second.</p></div>
+      <div class="card"><h3>English and French</h3><p>App, command line, notifications and timesheets, in the language of your choice.</p></div>
+      <div class="card"><h3>Lightweight</h3><p>The <code>tk</code> command and the hooks use only the Python standard library. Only the app adds PySide6.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="intro">Requires macOS, Python 3.11 or newer and <a href="https://pipx.pypa.io">pipx</a>. Once per Mac.</p>
+    <div class="steps">
+      <div class="step"><div><p>Install pipx, if you don't have it yet:</p>
+<pre>brew install pipx &amp;&amp; pipx ensurepath</pre></div></div>
+      <div class="step"><div><p>Install Time Keeper and create the app in <code>/Applications</code>:</p>
+<pre>pipx install 'timekeeper[gui] @ git+https://github.com/nj376/tk-timer.git'
+tk install-app</pre></div></div>
+      <div class="step"><div><p>Open <strong>Time Keeper</strong>, set up your first client repo, and start.</p>
+<p>The <a href="https://github.com/nj376/tk-timer/blob/main/docs/USER-GUIDE.md">user guide</a> walks you through it step by step, with screenshots. Intel Mac or no app needed? See the <a href="https://github.com/nj376/tk-timer#installation-once-per-mac">README</a>.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Time Keeper · <a href="https://github.com/nj376/tk-timer/blob/main/LICENSE">MIT license</a> · © Philippe Buschini (<a href="https://www.buschini.com">www.buschini.com</a>)</span>
+    <span><a href="https://github.com/nj376/tk-timer">GitHub</a> · <a href="https://github.com/nj376/tk-timer/blob/main/docs/USER-GUIDE.md">User guide</a> · <a href="fr/" hreflang="fr" lang="fr">Français</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

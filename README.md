@@ -6,9 +6,9 @@ Time Keeper answers three questions for each client folder: **how much time I sp
 
 It is built for one way of working: **one GitHub repo per client**, with work done almost always **through Claude Code**. Time tracking is tied to the repo: once the repo is set up, the tool knows which client it is, there is nothing else to specify.
 
-<p align="center"><img src="docs/mode-emploi/en-cours.png" width="360" alt="Time Keeper main window"></p>
+<p align="center"><img src="docs/user-guide/en-cours.png" width="360" alt="Time Keeper main window"></p>
 
-**📖 [Illustrated user guide](docs/USER-GUIDE.md)**: set up a repo, track a working day, watch the plan, export the timesheet.
+**🌐 [Website](https://nj376.github.io/tk-timer/)** · **📖 [Illustrated user guide](docs/USER-GUIDE.md)**: set up a repo, track a working day, watch the plan, export the timesheet.
 
 ## What it does
 
@@ -149,6 +149,7 @@ Modules:
 | `timekeeper/cli.py` | `tk` command |
 | `timekeeper/gui.py` | PySide6 app (`gui` extra) |
 | `docs/mode-emploi/`, `docs/user-guide/` | screenshots for the [French](docs/MODE-EMPLOI.md) and [English](docs/USER-GUIDE.md) user guides; `docs/mode-emploi/build.py [en]` regenerates them (sample data, Excel for the timesheet) |
+| `docs/index.html`, `docs/fr/`, `docs/assets/` | [website](https://nj376.github.io/tk-timer/) (GitHub Pages, served from `docs/`) |
 | `docs/icon/` | icon (SVG source); `build.py` regenerates `timekeeper/icon.icns` and `icon.png` |
 
 ## License

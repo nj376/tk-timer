@@ -8,7 +8,7 @@ Il est pensé pour une façon de travailler précise : **un repo GitHub par doss
 
 <p align="center"><img src="docs/mode-emploi/en-cours.png" width="360" alt="Fenêtre principale de Time Keeper"></p>
 
-**📖 [Mode d'emploi illustré](docs/MODE-EMPLOI.md)** : configurer un repo, suivre une journée, surveiller le forfait, exporter la feuille de temps.
+**🌐 [Site web](https://nj376.github.io/tk-timer/fr/)** · **📖 [Mode d'emploi illustré](docs/MODE-EMPLOI.md)** : configurer un repo, suivre une journée, surveiller le forfait, exporter la feuille de temps.
 
 ## Ce que fait l'outil
 
@@ -147,6 +147,7 @@ Modules :
 | `timekeeper/cli.py` | commande `tk` |
 | `timekeeper/gui.py` | application PySide6 (extra `gui`) |
 | `docs/mode-emploi/`, `docs/user-guide/` | captures des modes d'emploi [français](docs/MODE-EMPLOI.md) et [anglais](docs/USER-GUIDE.md) ; `docs/mode-emploi/build.py [en]` les régénère (données fictives, Excel pour la feuille de temps) |
+| `docs/index.html`, `docs/fr/`, `docs/assets/` | [site web](https://nj376.github.io/tk-timer/fr/) (GitHub Pages, servi depuis `docs/`) |
 | `docs/icon/` | icône (source SVG) ; `build.py` régénère `timekeeper/icon.icns` et `icon.png` |
 
 ## Licence

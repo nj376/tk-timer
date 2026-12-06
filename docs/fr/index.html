@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Keeper · Le suivi du temps par repo client, pensé pour Claude Code</title>
+<meta name="description" content="Time Keeper mesure le temps passé sur chaque client, rattaché au repo Git du client : appli macOS, commande tk et hooks Claude Code, forfait mensuel, feuille de temps Excel. Gratuit et open source.">
+<link rel="alternate" hreflang="en" href="https://nj376.github.io/tk-timer/">
+<link rel="alternate" hreflang="fr" href="https://nj376.github.io/tk-timer/fr/">
+<link rel="icon" href="../icon/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Time Keeper">
+<meta property="og:description" content="Le suivi du temps par repo client, pensé pour Claude Code.">
+<meta property="og:image" content="https://nj376.github.io/tk-timer/mode-emploi/en-cours.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../icon/icon.svg" alt="">Time Keeper</a>
+    <nav>
+      <a href="#fonctions">Fonctions</a>
+      <a href="#feuille">Feuille de temps</a>
+      <a href="#installation">Installation</a>
+      <a href="https://github.com/nj376/tk-timer/blob/main/docs/MODE-EMPLOI.md">Mode d'emploi</a>
+      <a href="https://github.com/nj376/tk-timer">GitHub</a>
+      <a class="lang" href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Pour macOS · Gratuit et open source</div>
+      <h1>Sachez exactement où passe votre temps client.</h1>
+      <p class="lead">Time Keeper mesure le temps que vous passez sur chaque client, rattaché au repo Git de ce client. Pensé pour celles et ceux qui travaillent avec <strong>Claude Code</strong> : il démarre, compte et s'arrête tout seul.</p>
+      <div class="cta">
+        <a class="btn primary" href="#installation">Installer</a>
+        <a class="btn" href="https://github.com/nj376/tk-timer/blob/main/docs/MODE-EMPLOI.md">Lire le mode d'emploi</a>
+      </div>
+      <p class="note">Licence MIT · Ni compte, ni cloud : vos données restent dans vos repos.</p>
+    </div>
+    <img class="shot" src="../mode-emploi/en-cours.png" width="400" alt="Fenêtre principale de Time Keeper : timer en cours, aujourd'hui, ce mois et jauge du forfait">
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Trois questions, pour chaque client</h2>
+    <p class="intro">Un repo GitHub par client. Une fois le repo configuré, Time Keeper sait pour quel client vous travaillez : il n'y a plus rien à préciser.</p>
+    <div class="questions">
+      <div class="question"><span class="n">01</span><h3>Combien de temps j'y passe ?</h3><p>Aujourd'hui, ce mois et depuis le début, d'un coup d'œil.</p></div>
+      <div class="question"><span class="n">02</span><h3>Sur quoi, exactement ?</h3><p>Le temps par job, écrit <code>Projet : activité</code>, avec vos commentaires.</p></div>
+      <div class="question"><span class="n">03</span><h3>Où j'en suis de mon forfait ?</h3><p>Une jauge pour le mois, l'écart au forfait, des alertes à 80 % et à 100 %.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fonctions">
+  <div class="wrap">
+    <div class="feature">
+      <div>
+        <span class="tag">Claude Code</span>
+        <h2>Il compte sans que vous y pensiez</h2>
+        <p>Les deux oublis classiques : ne pas démarrer le timer, et ne pas l'arrêter. Les hooks Claude Code s'occupent des deux :</p>
+        <ul>
+          <li>à l'ouverture d'une session, une notification vous rappelle que le timer est arrêté ;</li>
+          <li>chaque message et chaque action de Claude comptent comme de l'activité, même une longue tâche que Claude mène seul ;</li>
+          <li>après 30 minutes sans activité, le timer s'arrête <strong>à l'heure de la dernière activité</strong> : aucun temps fantôme ;</li>
+          <li>les tokens consommés par Claude sont enregistrés par jour et par job.</li>
+        </ul>
+        <p>Les hooks n'écrivent jamais rien dans la conversation : ils ne coûtent <strong>aucun token</strong>.</p>
+      </div>
+<pre><span class="c">$ tk status</span>
+Dossier       ACME
+État          ● en cours depuis 10:48
+Job           Site vitrine : création workflow
+Segment       1h12
+Aujourd'hui   5h42
+Ce mois       40h24 / 52h30 (76 %)  alerte à 42h00
+Depuis 01/09  121h22
+Hooks         actifs, dernière activité 11:56</pre>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <span class="tag">Jobs</span>
+        <h2>Le temps par job, pas seulement par jour</h2>
+        <p>Un job, c'est ce sur quoi vous travaillez, écrit <code>Projet : activité</code>. Démarrez, mettez en pause, changez de job, revenez-y plus tard : les temps s'additionnent.</p>
+        <ul>
+          <li>les jobs déjà utilisés sont proposés dès les premières lettres ;</li>
+          <li>un commentaire sur le job en cours (« maquette validée avec le client ») arrive dans la feuille de temps ;</li>
+          <li>un oubli ? <code>tk edit</code> corrige ou ajoute un segment après coup.</li>
+        </ul>
+      </div>
+      <img class="shot" src="../mode-emploi/nouveau-job.png" width="440" alt="Choix d'un job parmi les jobs déjà utilisés">
+    </div>
+
+    <div class="feature">
+      <div>
+        <span class="tag amber">Forfait mensuel</span>
+        <h2>Plus de dépassement de forfait par surprise</h2>
+        <p>Si le client a un forfait (par exemple 7,5 jours de 7 heures, soit 52h30 par mois), la jauge montre la part déjà consommée et l'écart qui reste.</p>
+        <ul>
+          <li>alerte à 80 %, puis à 100 %, une fois par mois, même sur plusieurs Mac ;</li>
+          <li>le premier mois est compté au prorata des jours ouvrés ;</li>
+          <li>un nouveau forfait s'applique à partir du mois en cours : les mois passés ne changent jamais.</li>
+        </ul>
+        <p>Pas de forfait ? Tout le reste fonctionne de la même façon.</p>
+      </div>
+      <img class="shot" src="../mode-emploi/alerte-forfait.png" width="400" alt="Forfait à 87 % : bandeau d'alerte avec le temps restant">
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <span class="tag">Discret</span>
+        <h2>Une barre fine dans un coin de l'écran</h2>
+        <p>Le mode minimal ne garde que l'essentiel : l'état, le job, le chronomètre et un bouton pause. Un clic ramène la fenêtre complète.</p>
+        <p>Vous préférez le terminal ? Tout se fait aussi avec la commande <code>tk</code>, ou en le demandant à Claude Code : <code>tk start</code>, <code>tk status</code>, <code>tk export</code>…</p>
+      </div>
+      <img class="shot" src="../mode-emploi/mode-minimal.png" width="420" alt="Mode minimal : une barre fine avec le job et le chronomètre">
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="feuille">
+  <div class="wrap">
+    <h2>La feuille de temps du mois, prête à envoyer</h2>
+    <p class="intro">Un clic sur EXPORT (ou <code>tk export</code>) écrit un classeur Excel à remettre au client, prêt à imprimer en A4. Toutes les sommes sont des formules : corrigez une durée à la main, les totaux suivent.</p>
+    <div class="sheets">
+      <figure><img src="../mode-emploi/excel-recapitulatif.png" alt="Onglet Récapitulatif : synthèse du mois, consommation du forfait, répartition par projet et par job"><figcaption>Récapitulatif : synthèse du mois, forfait, répartition par projet et par job</figcaption></figure>
+      <figure><img src="../mode-emploi/excel-detail.png" alt="Onglet Détail : une bande par jour, une ligne par job"><figcaption>Détail : jour par jour, job par job, avec vos commentaires</figcaption></figure>
+    </div>
+    <p class="note">Il est accompagné d'un journal de travail Markdown, pour vous : les commits Git du jour, vos commentaires et un résumé de chaque session Claude Code (jamais le texte des messages).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Simple, par principe</h2>
+    <p class="intro">Ni serveur, ni compte, ni abonnement. Juste vos repos.</p>
+    <div class="grid">
+      <div class="card"><h3>Les données dans le repo client</h3><p>Un journal d'événements en ajout seul, dans <code>.timekeeper/</code>. Une correction est un nouvel événement : rien n'est jamais écrasé.</p></div>
+      <div class="card"><h3>Plusieurs Mac</h3><p>Les données voyagent avec le repo, par Git. Time Keeper ne fait jamais de commit ni de push à votre place.</p></div>
+      <div class="card"><h3>Plusieurs clients</h3><p>Chaque repo est indépendant, avec sa fenêtre, son timer et son forfait.</p></div>
+      <div class="card"><h3>Trois portes d'entrée</h3><p>L'appli macOS, la commande <code>tk</code> et les hooks Claude Code partagent les mêmes données, à jour dans la seconde.</p></div>
+      <div class="card"><h3>Français et anglais</h3><p>Appli, ligne de commande, notifications et feuilles de temps, dans la langue de votre choix.</p></div>
+      <div class="card"><h3>Léger</h3><p>La commande <code>tk</code> et les hooks n'utilisent que la bibliothèque standard de Python. Seule l'appli ajoute PySide6.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="installation">
+  <div class="wrap">
+    <h2>Installation</h2>
+    <p class="intro">Il faut macOS, Python 3.11 ou plus récent et <a href="https://pipx.pypa.io">pipx</a>. Une fois par Mac.</p>
+    <div class="steps">
+      <div class="step"><div><p>Installez pipx, si ce n'est pas déjà fait :</p>
+<pre>brew install pipx &amp;&amp; pipx ensurepath</pre></div></div>
+      <div class="step"><div><p>Installez Time Keeper et créez l'appli dans <code>/Applications</code> :</p>
+<pre>pipx install 'timekeeper[gui] @ git+https://github.com/nj376/tk-timer.git'
+tk install-app</pre></div></div>
+      <div class="step"><div><p>Ouvrez <strong>Time Keeper</strong>, configurez votre premier repo client, et c'est parti.</p>
+<p>Le <a href="https://github.com/nj376/tk-timer/blob/main/docs/MODE-EMPLOI.md">mode d'emploi</a> vous guide pas à pas, avec des captures d'écran. Mac Intel, ou pas besoin de l'appli ? Voir le <a href="https://github.com/nj376/tk-timer/blob/main/README.fr.md#installation-une-fois-par-mac">README</a>.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Time Keeper · <a href="https://github.com/nj376/tk-timer/blob/main/LICENSE">Licence MIT</a> · © Philippe Buschini (<a href="https://www.buschini.com">www.buschini.com</a>)</span>
+    <span><a href="https://github.com/nj376/tk-timer">GitHub</a> · <a href="https://github.com/nj376/tk-timer/blob/main/docs/MODE-EMPLOI.md">Mode d'emploi</a> · <a href="../" hreflang="en" lang="en">English</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
