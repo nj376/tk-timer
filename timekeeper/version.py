@@ -16,7 +16,7 @@ from pathlib import Path
 from .i18n import lang, tr
 
 REPO_URL = "https://github.com/nj376/tk-timer.git"
-REPO_PAGE = "https://github.com/nj376/tk-timer"
+REPO_PAGE = "https://nj376.github.io/tk-timer/"  # site de présentation, affiché dans « À propos »
 UPDATE_CMD = "tk update"
 APP = Path("/Applications/Time Keeper.app")
 # Ni question ni attente infinie (installations SSH : clé protégée ou réseau absent) -> échec rapide.

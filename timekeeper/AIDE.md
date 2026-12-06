@@ -147,4 +147,4 @@ La vérification interroge GitHub (dépôt public, aucun compte nécessaire). Sa
 
 ## À propos
 
-Menu **Time Keeper › À propos de Time Keeper** : version installée, licence (MIT), lien vers le dépôt et bouton **Mettre à jour**. En ligne de commande : `tk version`.
+Menu **Time Keeper › À propos de Time Keeper** : version installée, licence (MIT), lien vers le site de présentation et bouton **Mettre à jour**. En ligne de commande : `tk version`.

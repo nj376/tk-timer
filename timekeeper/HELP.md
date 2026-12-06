@@ -145,4 +145,4 @@ The check queries GitHub (public repo, no account needed). Without a network, it
 
 ## About
 
-**Time Keeper › About Time Keeper** menu: installed version, license (MIT), link to the repo and **Update** button. On the command line: `tk version`.
+**Time Keeper › About Time Keeper** menu: installed version, license (MIT), link to the website and **Update** button. On the command line: `tk version`.
